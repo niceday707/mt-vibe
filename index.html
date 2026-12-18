@@ -41,7 +41,7 @@ nav a:hover{background:#ffffff1a}
 <a href="#canvas">1 캔버스</a><a href="#prd">2 PRD</a><a href="#github">3 GitHub</a><a href="#studio">4 AI 스튜디오</a><a href="#vercel">5 Vercel</a><a href="#record">6 학생 기록</a><a href="#mine">제출 현황</a>
 </div>
 <div class="prog">진행 <i><span id="pbar"></span></i><span id="ptxt">0%</span></div>
-<div class="wbox"><button class="who" id="who" type="button" aria-haspopup="true" aria-expanded="false"><span id="whoName">로그인</span><span class="dot" id="dot"></span><span id="syncTxt">미연결</span><span aria-hidden="true">▾</span></button>
+<div class="wbox" hidden style="display:none"><button class="who" id="who" type="button" aria-haspopup="true" aria-expanded="false"><span id="whoName">로그인</span><span class="dot" id="dot"></span><span id="syncTxt">미연결</span><span aria-hidden="true">▾</span></button>
 <div class="umenu" id="umenu" hidden>
 <div id="um1"><p class="um-who" id="umWho"></p>
 <button type="button" id="umEdit">이름·학교 수정</button>
@@ -723,7 +723,7 @@ footer a{color:var(--mut)}
 <div class="sbars" id="sbars"></div>
 <div class="scroll"><table class="dt stack"><thead><tr><th>이름</th><th>학교/교과</th><th>단계 (1~5)</th><th>진행률</th><th>최근 갱신</th><th>1차 과제</th><th>2차 과제</th><th>3차 과제</th></tr></thead><tbody id="dtb"></tbody></table></div>
 </div></section>
-<footer><div class="wrap">바이브코딩 기초 연수 · 원작 <a href="https://twhorim.github.io/mt-vibe/" target="_blank" rel="noopener">박호림 선생님(horimT)</a> · <a href="#dash">강사용 현황판</a></div></footer>
+<footer><div class="wrap">바이브코딩 기초 연수 · 출처: <a href="https://twhorim.github.io/mt-vibe/" target="_blank" rel="noopener">문태고등학교 정보교사 박호림 선생님(horimT)</a></div></footer>
 
 <script>
 {
@@ -962,7 +962,6 @@ const drawSum=()=>{document.getElementById('sumr').innerHTML=ASG.map((x,i)=>{con
 const showA=i=>{const [c,t]=stTxt(i);const el=document.getElementById('as'+i);el.className='st '+c;el.textContent=t;drawSum()};
 ASG.forEach((x,i)=>{document.getElementById('a'+i).value=(st['a'+i]||{}).url||'';showA(i)});
 document.addEventListener('click',e=>{const b=e.target.closest('.subm button[data-i]');if(!b)return;const i=+b.dataset.i;const v=document.getElementById('a'+i).value.trim();const el=document.getElementById('as'+i);
-if(!st.name){openLogin();return}
 if(!/^https:\/\/\S+$/.test(v)){el.className='st bad';el.textContent='https:// 로 시작하는 주소를 넣어 주세요';return}
 if(!ASG[i].re.test(v)&&!b.dataset.warn){b.dataset.warn=1;el.className='st bad';el.textContent='주소 형식이 예시와 다릅니다. 맞다면 제출을 한 번 더 누르세요';return}
 delete b.dataset.warn;st['a'+i]={url:v,t:new Date().toISOString()};save();showA(i)});
@@ -1053,7 +1052,7 @@ document.getElementById('acopy').addEventListener('click',e=>{const t=['이름\t
 document.getElementById('aback').addEventListener('click',e=>{e.preventDefault();location.hash='canvas'});
 const route=()=>{const d=location.hash==='#dash';document.body.classList.toggle('dm',d);
 if(d){login.classList.remove('on');try{document.getElementById('akey').value=sessionStorage.getItem('vc-akey')||''}catch(e){}scrollTo(0,0);arm()}
-else{clearInterval(timer);if(!st.name)openLogin()}};
+else{clearInterval(timer)}};
 addEventListener('hashchange',route);route();
 }
 </script>
